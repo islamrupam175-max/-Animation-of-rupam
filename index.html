@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rupam - Animation Showcase</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Playfair+Display:wght@900&amp;family=Monoton&amp;family=Righteous&amp;family=Pacifico&amp;family=Press+Start+2P&amp;family=Bebas+Neue&amp;family=Abril+Fatface&amp;family=Orbitron:wght@900&amp;family=Lobster&amp;family=Cinzel:wght@900&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+  <style>
+  html, body { height: 100%; width: 100%; margin: 0; padding: 0; }
+  body {
+    background: #0a0a0f;
+    font-family: 'Righteous', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Animated gradient background */
+  .bg-aurora {
+    background: linear-gradient(125deg, #0a0a0f 0%, #1a0a2e 25%, #0f0a1f 50%, #2e0a1a 75%, #0a0a0f 100%);
+    background-size: 400% 400%;
+    animation: aurora 15s ease infinite;
+  }
+  @keyframes aurora {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Floating particles */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 20s infinite linear;
+  }
+  @keyframes float {
+    0% { transform: translate(0, 100%) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translate(calc(var(--tx) * 1px), -100%) scale(1); opacity: 0; }
+  }
+
+  /* Card base */
+  .anim-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .anim-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ============ ANIMATION 1: NEON GLOW ============ */
+  .neon-text {
+    font-family: 'Monoton', cursive;
+    font-size: 72px;
+    color: #fff;
+    text-shadow:
+      0 0 5px #fff,
+      0 0 10px #fff,
+      0 0 20px #ff00de,
+      0 0 40px #ff00de,
+      0 0 80px #ff00de;
+    animation: neonFlicker 3s infinite alternate;
+  }
+  @keyframes neonFlicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff00de, 0 0 40px #ff00de; }
+    52% { opacity: 0.6; }
+    54% { opacity: 1; }
+  }
+
+  /* ============ ANIMATION 2: TYPEWRITER ============ */
+  .typewriter-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 42px;
+    color: #00ff9d;
+    overflow: hidden;
+    border-right: 4px solid #00ff9d;
+    white-space: nowrap;
+    display: inline-block;
+    animation: typing 3s steps(5) infinite, blink 0.75s step-end infinite;
+  }
+  @keyframes typing {
+    0%, 100% { width: 0; }
+    30%, 70% { width: 5ch; }
+  }
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  /* ============ ANIMATION 3: BOUNCE LETTERS ============ */
+  .bounce-container { font-family: 'Bungee', sans-serif; font-size: 72px; }
+  .bounce-container span {
+    display: inline-block;
+    background: linear-gradient(180deg, #ff6b6b, #feca57);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: bounceLetter 1.5s infinite;
+  }
+  .bounce-container span:nth-child(1) { animation-delay: 0s; }
+  .bounce-container span:nth-child(2) { animation-delay: 0.1s; }
+  .bounce-container span:nth-child(3) { animation-delay: 0.2s; }
+  .bounce-container span:nth-child(4) { animation-delay: 0.3s; }
+  .bounce-container span:nth-child(5) { animation-delay: 0.4s; }
+  @keyframes bounceLetter {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+
+  /* ============ ANIMATION 4: WAVE ============ */
+  .wave-container { font-family: 'Pacifico', cursive; font-size: 80px; }
+  .wave-container span {
+    display: inline-block;
+    color: #64b5f6;
+    animation: wave 2s ease-in-out infinite;
+  }
+  .wave-container span:nth-child(1) { animation-delay: 0s; }
+  .wave-container span:nth-child(2) { animation-delay: 0.15s; }
+  .wave-container span:nth-child(3) { animation-delay: 0.3s; }
+  .wave-container span:nth-child(4) { animation-delay: 0.45s; }
+  .wave-container span:nth-child(5) { animation-delay: 0.6s; }
+  @keyframes wave {
+    0%, 100% { transform: translateY(0) rotate(0deg); color: #64b5f6; }
+    50% { transform: translateY(-25px) rotate(10deg); color: #e91e63; }
+  }
+
+  /* ============ ANIMATION 5: 3D FLIP ============ */
+  .flip-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 72px;
+    color: #fff;
+    font-weight: 900;
+    display: inline-block;
+    transform-style: preserve-3d;
+    animation: flip3d 4s infinite;
+    background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @keyframes flip3d {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(360deg); }
+  }
+
+  /* ============ ANIMATION 6: GLITCH ============ */
+  .glitch-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 90px;
+    color: #fff;
+    position: relative;
+    letter-spacing: 4px;
+    animation: glitchShake 0.3s infinite;
+  }
+  .glitch-text::before,
+  .glitch-text::after {
+    content: 'Rupam';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  .glitch-text::before {
+    color: #ff0080;
+    animation: glitchTop 1s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  }
+  .glitch-text::after {
+    color: #00ffff;
+    animation: glitchBottom 1.5s infinite linear alternate-reverse;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  }
+  @keyframes glitchShake {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+  }
+  @keyframes glitchTop {
+    0% { transform: translate(0); }
+    100% { transform: translate(-4px, -2px); }
+  }
+  @keyframes glitchBottom {
+    0% { transform: translate(0); }
+    100% { transform: translate(4px, 2px); }
+  }
+
+  /* ============ ANIMATION 7: GRADIENT SHIFT ============ */
+  .gradient-text {
+    font-family: 'Abril Fatface', serif;
+    font-size: 90px;
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #ff9a9e);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 4s ease infinite;
+  }
+  @keyframes gradientMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* ============ ANIMATION 8: SHADOW STACK ============ */
+  .shadow-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 90px;
+    font-weight: 900;
+    color: #ffd93d;
+    text-shadow:
+      1px 1px 0 #ff6b6b,
+      2px 2px 0 #ff6b6b,
+      3px 3px 0 #ff6b6b,
+      4px 4px 0 #ff6b6b,
+      5px 5px 0 #ff6b6b,
+      6px 6px 0 #ff6b6b;
+    animation: shadowPulse 2s ease-in-out infinite;
+  }
+  @keyframes shadowPulse {
+    0%, 100% {
+      text-shadow:
+        1px 1px 0 #ff6b6b, 2px 2px 0 #ff6b6b, 3px 3px 0 #ff6b6b,
+        4px 4px 0 #ff6b6b, 5px 5px 0 #ff6b6b, 6px 6px 0 #ff6b6b;
+    }
+    50% {
+      text-shadow:
+        1px 1px 0 #6bcff6, 2px 2px 0 #6bcff6, 3px 3px 0 #6bcff6,
+        4px 4px 0 #6bcff6, 5px 5px 0 #6bcff6, 6px 6px 0 #6bcff6;
+    }
+  }
+
+  /* ============ ANIMATION 9: ROTATING REVEAL ============ */
+  .reveal-text {
+    font-family: 'Cinzel', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: #ffd700;
+    letter-spacing: 8px;
+    animation: revealRotate 3s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes revealRotate {
+    0% { transform: perspective(400px) rotateX(90deg); opacity: 0; letter-spacing: 50px; }
+    50% { transform: perspective(400px) rotateX(0deg); opacity: 1; letter-spacing: 8px; }
+    100% { transform: perspective(400px) rotateX(90deg); opacity: 0; letter-spacing: 50px; }
+  }
+
+  /* ============ ANIMATION 10: HANDWRITING ============ */
+  .hand-text {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 80px;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+  }
+  .hand-text span {
+    display: inline-block;
+    opacity: 0;
+    animation: handWrite 3s infinite;
+  }
+  .hand-text span:nth-child(1) { animation-delay: 0s; }
+  .hand-text span:nth-child(2) { animation-delay: 0.3s; }
+  .hand-text span:nth-child(3) { animation-delay: 0.6s; }
+  .hand-text span:nth-child(4) { animation-delay: 0.9s; }
+  .hand-text span:nth-child(5) { animation-delay: 1.2s; }
+  @keyframes handWrite {
+    0% { opacity: 0; transform: translateY(-20px) rotate(-15deg); }
+    20%, 80% { opacity: 1; transform: translateY(0) rotate(0deg); color: #ff6b9d; }
+    100% { opacity: 0; transform: translateY(20px) rotate(15deg); }
+  }
+
+  /* ============ ANIMATION 11: FIRE ============ */
+  .fire-text {
+    font-family: 'Righteous', sans-serif;
+    font-size: 90px;
+    color: #fff;
+    animation: fire 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes fire {
+    0% {
+      text-shadow:
+        0 -2px 4px #fff,
+        0 -4px 8px #ff3,
+        0 -8px 16px #f90,
+        0 -12px 24px #c33;
+    }
+    100% {
+      text-shadow:
+        0 -2px 4px #fff,
+        0 -6px 10px #ff3,
+        0 -12px 20px #f90,
+        0 -18px 32px #c33;
+    }
+  }
+
+  /* ============ ANIMATION 12: RAINBOW CYCLE ============ */
+  .rainbow-text {
+    font-family: 'Lobster', cursive;
+    font-size: 90px;
+    animation: rainbow 3s linear infinite;
+  }
+  @keyframes rainbow {
+    0% { color: #ff0000; }
+    16% { color: #ff9900; }
+    33% { color: #ffff00; }
+    50% { color: #00ff00; }
+    66% { color: #0099ff; }
+    83% { color: #6633ff; }
+    100% { color: #ff0000; }
+  }
+
+  /* Label styling */
+  .card-label {
+    font-family: 'Righteous', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Hero title */
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    background: linear-gradient(90deg, #f093fb, #f5576c, #4facfe, #00f2fe);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 5s ease infinite;
+  }
+
+  /* Entry fade-in */
+  .fade-in {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+  }
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(30px); }
+  }
+
+  .anim-preview {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    animation: bounceDown 2s infinite;
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-aurora">
+  <div class="w-full h-full overflow-auto">
+   <main class="w-full min-h-full"><!-- Particles background -->
+    <div id="particles" class="fixed inset-0 pointer-events-none overflow-hidden"></div><!-- HERO SECTION -->
+    <header class="relative w-full flex flex-col items-center justify-center text-center px-6 py-20 md:py-28">
+     <div class="fade-in" style="animation-delay: 0.1s;">
+      <p class="card-label mb-6">✦ Animation Showcase ✦</p>
+     </div>
+     <h1 class="hero-title text-5xl md:text-7xl lg:text-8xl mb-6 fade-in" style="animation-delay: 0.3s;">RUPAM</h1>
+     <p class="text-white/60 text-base md:text-lg max-w-xl fade-in" style="animation-delay: 0.5s; font-family: 'Righteous', sans-serif;">One name. Twelve unique animations. Scroll down to explore every style.</p>
+     <div class="mt-12 scroll-hint fade-in" style="animation-delay: 0.8s;"><i data-lucide="chevron-down" class="text-white/40" style="width: 32px; height: 32px;"></i>
+     </div>
+    </header><!-- ANIMATIONS GRID -->
+    <section class="w-full px-4 md:px-8 pb-20 max-w-7xl mx-auto">
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- 1. Neon Glow -->
+      <div class="anim-card fade-in" style="animation-delay: 0.2s;">
+       <div class="anim-preview" style="background: radial-gradient(circle, #1a0033 0%, #000 100%);">
+        <div class="neon-text">
+         Rupam
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">01 · Neon Glow</span> <i data-lucide="zap" class="text-pink-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 2. Typewriter -->
+      <div class="anim-card fade-in" style="animation-delay: 0.3s;">
+       <div class="anim-preview" style="background: #0d1117;">
+        <div class="typewriter-text">
+         Rupam
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">02 · Typewriter</span> <i data-lucide="terminal" class="text-green-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 3. Bounce -->
+      <div class="anim-card fade-in" style="animation-delay: 0.4s;">
+       <div class="anim-preview" style="background: linear-gradient(135deg, #2d1b3d 0%, #1a0a2e 100%);">
+        <div class="bounce-container"><span>R</span><span>u</span><span>p</span><span>a</span><span>m</span>
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">03 · Bounce Letters</span> <i data-lucide="activity" class="text-orange-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 4. Wave -->
+      <div class="anim-card fade-in" style="animation-delay: 0.5s;">
+       <div class="anim-preview" style="background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);">
+        <div class="wave-container"><span>R</span><span>u</span><span>p</span><span>a</span><span>m</span>
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">04 · Ocean Wave</span> <i data-lucide="waves" class="text-blue-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 5. 3D Flip -->
+      <div class="anim-card fade-in" style="animation-delay: 0.6s;">
+       <div class="anim-preview" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+        <div class="flip-text">
+         Rupam
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">05 · 3D Flip</span> <i data-lucide="rotate-3d" class="text-purple-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 6. Glitch -->
+      <div class="anim-card fade-in" style="animation-delay: 0.7s;">
+       <div class="anim-preview" style="background: #000;">
+        <div class="glitch-text">
+         Rupam
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">06 · Glitch</span> <i data-lucide="zap-off" class="text-cyan-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 7. Gradient Shift -->
+      <div class="anim-card fade-in" style="animation-delay: 0.8s;">
+       <div class="anim-preview" style="background: linear-gradient(135deg, #2c1810 0%, #1a0a1f 100%);">
+        <div class="gradient-text">
+         Rupam
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">07 · Gradient Flow</span> <i data-lucide="palette" class="text-rose-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 8. Shadow Stack -->
+      <div class="anim-card fade-in" style="animation-delay: 0.9s;">
+       <div class="anim-preview" style="background: linear-gradient(135deg, #1e1e2e 0%, #0f0f1e 100%);">
+        <div class="shadow-text">
+         Rupam
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">08 · Layered Shadow</span> <i data-lucide="layers" class="text-yellow-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 9. Rotating Reveal -->
+      <div class="anim-card fade-in" style="animation-delay: 1.0s;">
+       <div class="anim-preview" style="background: linear-gradient(135deg, #1a0f00 0%, #000 100%);">
+        <div class="reveal-text">
+         RUPAM
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">09 · Royal Reveal</span> <i data-lucide="crown" class="text-amber-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 10. Handwriting -->
+      <div class="anim-card fade-in" style="animation-delay: 1.1s;">
+       <div class="anim-preview" style="background: linear-gradient(135deg, #2d0f2e 0%, #1a0a1f 100%);">
+        <div class="hand-text"><span>R</span><span>u</span><span>p</span><span>a</span><span>m</span>
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">10 · Handwritten</span> <i data-lucide="pen-tool" class="text-pink-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 11. Fire -->
+      <div class="anim-card fade-in" style="animation-delay: 1.2s;">
+       <div class="anim-preview" style="background: linear-gradient(0deg, #3d0a0a 0%, #000 100%);">
+        <div class="fire-text">
+         Rupam
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">11 · Fire Blaze</span> <i data-lucide="flame" class="text-orange-500" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div><!-- 12. Rainbow -->
+      <div class="anim-card fade-in" style="animation-delay: 1.3s;">
+       <div class="anim-preview" style="background: #0a0a0a;">
+        <div class="rainbow-text">
+         Rupam
+        </div>
+       </div>
+       <div class="p-5 flex items-center justify-between border-t border-white/5"><span class="card-label">12 · Rainbow Cycle</span> <i data-lucide="rainbow" class="text-pink-400" style="width: 18px; height: 18px;"></i>
+       </div>
+      </div>
+     </div>
+    </section><!-- FOOTER -->
+    <footer class="w-full text-center py-10 px-6 border-t border-white/5">
+     <p class="card-label mb-3">✦ Made with love ✦</p>
+     <p class="text-white/40 text-sm" style="font-family: 'Righteous', sans-serif;">12 unique animations · One beautiful name</p>
+    </footer>
+   </main>
+  </div>
+  <script>
+  // Initialize Element SDK
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig: {},
+      onConfigChange: async () => {},
+      mapToCapabilities: () => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: () => new Map()
+    });
+  }
+
+  // Create floating particles
+  const particlesContainer = document.getElementById('particles');
+  const colors = ['#ff00de', '#00ffff', '#ffd93d', '#ff6b6b', '#64b5f6'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.opacity = Math.random() * 0.5 + 0.2;
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    p.style.setProperty('--tx', (Math.random() * 200 - 100));
+    particlesContainer.appendChild(p);
+  }
+
+  // Initialize Lucide icons
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f3001b2c7566460',t:'MTc3NzMxNTc2MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
